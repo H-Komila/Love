@@ -1,0 +1,276 @@
+/* 
+================================================================
+1. O'ZGARUVCHILAR (VARIABLES)
+================================================================
+*/
+:root {
+    --accent: #ff2d55; /* Asosiy pushti-qizil rang */
+    --accent-glow: rgba(255, 45, 85, 0.6);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 
+================================================================
+2. ASOSIY BODY VA FON (LAYOUT)
+================================================================
+*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #020005; /* Super chuqur fon */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family);
+    color: var(--text-main);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Dinamik orqa fon nurlari */
+.glow-sphere {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 45, 85, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(123, 45, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 45, 85, 0.1) 0%, transparent 70%);
+    filter: blur(80px);
+    animation: backgroundShift 15s ease infinite alternate;
+}
+
+@keyframes backgroundShift {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1) rotate(2deg);
+    }
+}
+
+/* 
+================================================================
+3. ASOSIY KARTA (PREMIUM CARD)
+================================================================
+*/
+.premium-card {
+    position: relative;
+    z-index: 10;
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    padding: 60px 40px;
+    border-radius: 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                box-shadow 0.5s ease;
+}
+
+.premium-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 45, 85, 0.3);
+    box-shadow: 0 50px 120px rgba(255, 45, 85, 0.2);
+}
+
+/* 
+================================================================
+4. ANIMATSIYALANGAN YURAK (HEART)
+================================================================
+*/
+.heart-main {
+    width: 60px;
+    height: 60px;
+    background-color: var(--accent);
+    position: relative;
+    transform: rotate(-45deg);
+    margin: 0 auto 50px;
+    filter: drop-shadow(0 0 20px var(--accent));
+    animation: heartPulse 1.5s ease-in-out infinite;
+}
+
+.heart-main::after,
+.heart-main::before {
+    content: '';
+    width: 60px;
+    height: 60px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-main::after {
+    top: -30px;
+    left: 0;
+}
+
+.heart-main::before {
+    left: 30px;
+    top: 0;
+}
+
+@keyframes heartPulse {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* 
+================================================================
+5. MATN VA PRINT (TYPOGRAPHY)
+================================================================
+*/
+.title {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* 
+================================================================
+6. TUGMALAR (BUTTONS)
+================================================================
+*/
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-premium {
+    padding: 18px 35px;
+    border-radius: 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.primary {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+}
+
+.primary:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px var(--accent-glow);
+}
+
+.secondary {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid var(--glass-border);
+}
+
+.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 
+================================================================
+7. YAKUNIY MAKTUB VA EFFEKTLAR
+================================================================
+*/
+.letter-box {
+    background-color: rgba(255, 255, 255, 0.98);
+    color: #1a1a1a;
+    padding: 30px;
+    border-radius: 25px;
+    margin-top: 25px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    line-height: 1.4;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    animation: fadeInScale 0.8s ease-out;
+}
+
+.infinity-symbol {
+    font-size: 3rem;
+    color: var(--accent);
+    margin: 15px 0;
+    animation: pulseInfinity 2s infinite;
+}
+
+/* 
+================================================================
+8. MEDIA QUERIES (RESPONSIVE)
+================================================================
+*/
+@media (min-width: 600px) {
+    .btn-group {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .btn-premium {
+        width: auto;
+    }
+}
+
+/* Zarralar uchun (Sparkles) */
+.cursor-sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* 
+================================================================
+9. QO'SHIMCHA ANIMATSIYALAR
+================================================================
+*/
+@keyframes fadeInScale {
+    from { 
+        opacity: 0; 
+        transform: scale(0.9); 
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+}
+
+@keyframes pulseInfinity {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
