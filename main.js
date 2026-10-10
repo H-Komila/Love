@@ -9,7 +9,7 @@ const btnGroup = document.getElementById('btnGroup');
 const bgMusic = document.getElementById('bgMusic');
 
 let step = 0;
-let userName = "Azizam";
+let userName = "My Love";
 
 // --- 1. YULDUZLI OSMON (Background G'oyasi) ---
 function createStars() {
@@ -55,7 +55,7 @@ document.addEventListener('mousemove', (e) => {
 // --- 3. ASOSIY LOGIKA VA BOSQICHLAR ---
 btnGroup.addEventListener('click', (e) => {
     if (e.target.id === 'startBtn') {
-        const inputName = prompt("Ismingizni yozing ✨");
+        const inputName = prompt("Please type your name ✨");
         if (inputName) userName = inputName;
         bgMusic.play().catch(() => {});
         step = 1;
@@ -69,26 +69,26 @@ function updateUI() {
 
     setTimeout(() => {
         if (step === 1) {
-            title.innerText = `${userName}, bilasizmi dunyodagi eng mo'jizakor inson kim?`;
-            subtitle.innerText = "Yaxshilab o'ylab ko'ring... 😊";
-            btnGroup.innerHTML = `<button class="btn-premium primary" onclick="step=2; updateUI();">Kim ekan? 🤔</button>`;
+            title.innerText = `${userName}, do you know who the most wonderful person in the world is?`;
+            subtitle.innerText = "Think carefully... 😊";
+            btnGroup.innerHTML = `<button class="btn-premium primary" onclick="step=2; updateUI();">Who is it? 🤔</button>`;
         } 
         else if (step === 2) {
-            title.innerHTML = `U hozir shu so'zlarni o'qib turibdi... <br> <span style="color: var(--accent); font-family: 'Dancing Script'; font-size: 3rem; display: block; margin-top: 15px;">Ya'ni Siz! ❤️</span>`;
-            subtitle.innerText = "Yuragimning har bir urishi sizga atalganini aytish vaqti keldi...";
-            btnGroup.innerHTML = `<button class="btn-premium primary" onclick="step=3; updateUI();">Davomini o'qish... ✨</button>`;
+            title.innerHTML = `They are reading these words right now... <br> <span style="color: var(--accent); font-family: 'Dancing Script'; font-size: 3rem; display: block; margin-top: 15px;">Meaning You! ❤️</span>`;
+            subtitle.innerText = "It's time to tell you that every beat of my heart belongs to you...";
+            btnGroup.innerHTML = `<button class="btn-premium primary" onclick="step=3; updateUI();">Read more... ✨</button>`;
         }
         else if (step === 3) {
-            title.innerText = "Sizni butun borlig'im bilan sevaman!";
+            title.innerText = "I love you with all my heart!";
             subtitle.innerHTML = `
-                Har bir kuningizni baxtga to'ldirishga, har bir tabassumingizga <br>
-                sababchi bo'lishga va'da beraman. <br><br>
-                <strong style="color: white; font-size: 1.2rem;">Mening hayotim bo'lishga rozimisiz? 💍</strong>
+                I promise to fill every day of yours with happiness, <br>
+                to be the reason behind your every smile. <br><br>
+                <strong style="color: white; font-size: 1.2rem;">Will you be my life partner? 💍</strong>
             `;
             btnGroup.innerHTML = `
                 <div style="position: relative; display: flex; justify-content: center; width: 100%; gap: 20px;">
-                    <button id="yesBtn" class="btn-premium primary">Ha, roziman ❤️</button>
-                    <button id="noBtn" class="btn-premium secondary">Yo'q</button>
+                    <button id="yesBtn" class="btn-premium primary">Yes, I will ❤️</button>
+                    <button id="noBtn" class="btn-premium secondary">No</button>
                 </div>
             `;
             initInteractiveButtons();
@@ -116,7 +116,7 @@ function initInteractiveButtons() {
         yesScale += 0.2;
         yesBtn.style.transform = `scale(${yesScale})`;
         
-        const jokes = ["Tutilmasman! 😜", "O'ylang! ✨", "Hech qachon! 👋", "Topolmaysiz! 😉"];
+        const jokes = ["Can't catch me! 😜", "Think again! ✨", "Never! 👋", "You won't find it! 😉"];
         noBtn.innerText = jokes[Math.floor(Math.random() * jokes.length)];
         if (navigator.vibrate) navigator.vibrate(50);
     });
@@ -165,14 +165,14 @@ function showFinalScene() {
     setTimeout(() => {
         mainCard.style.width = '480px';
         mainCard.innerHTML = `
-            <h1 class="title" style="color: var(--accent); font-size: 3rem;">Baxtlimiz! ❤️</h1>
+            <h1 class="title" style="color: var(--accent); font-size: 3rem;">We are happy! ❤️</h1>
             <div class="letter-box" style="text-align: center;">
-                Azizam ${userName}, <br><br>
-                Sizning "Ha" javobingiz hayotimni mazmunga to'ldirdi. <br>
-                Endi bizning sevgimiz vaqt bilan o'lchanmaydi... <br><br>
+                My dearest ${userName}, <br><br>
+                Your "Yes" filled my life with meaning. <br>
+                Now our love is no longer measured by time... <br><br>
                 <div style="font-size: 2.5rem; color: var(--accent); animation: pulse 2s infinite;">∞</div>
-                <h2 style="color: #ff2d55; font-family: 'Dancing Script';">BUTUN UMRGA...</h2>
-                <p style="font-size: 0.9rem; opacity: 0.8;">Sizni har doim ardoqlashga so'z beraman. ✨</p>
+                <h2 style="color: #ff2d55; font-family: 'Dancing Script';">FOREVER...</h2>
+                <p style="font-size: 0.9rem; opacity: 0.8;">I promise to cherish you always. ✨</p>
             </div>
         `;
         mainCard.style.opacity = '1';
